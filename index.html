@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Complete Revision Guide ☕</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8faf7;color:#1a1a1a;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .header{background:#27500A;padding:1.5rem 1.5rem 1rem;color:white}
+  .header h1{font-size:22px;font-weight:600;margin-bottom:4px}
+  .header p{font-size:13px;opacity:0.8}
+  .tabs-wrap{background:#1e3d08;padding:0 1rem;overflow-x:auto;display:flex;gap:2px;white-space:nowrap}
+  .tab{font-size:12px;padding:10px 14px;color:rgba(255,255,255,0.65);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;display:inline-block;font-weight:500}
+  .tab:hover{color:rgba(255,255,255,0.9)}
+  .tab.on{color:#fff;border-bottom-color:#7dba4f}
+  .main{max-width:800px;margin:0 auto;padding:1.5rem 1rem 3rem}
+  .sec{display:none}.sec.show{display:block}
+  .card{background:#fff;border:1px solid #e2edd8;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+  .ch{display:flex;align-items:flex-start;justify-content:space-between;padding:13px 16px;background:#f4f9f0;cursor:pointer;user-select:none;gap:10px;transition:background 0.15s}
+  .ch:hover{background:#eaf3de}
+  .ch-left{flex:1}
+  .ct{font-size:14px;font-weight:600;color:#1e3d08;line-height:1.4}
+  .story{font-size:12px;color:#639922;margin-top:3px;line-height:1.5;font-style:italic}
+  .ch-right{display:flex;align-items:center;gap:7px;flex-shrink:0;padding-top:2px}
+  .badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;white-space:nowrap}
+  .bg{background:#EAF3DE;color:#27500A}
+  .bb{background:#dbeafe;color:#1e40af}
+  .bw{background:#fef3c7;color:#92400e}
+  .br{background:#fee2e2;color:#991b1b}
+  .bp{background:#ede9fe;color:#5b21b6}
+  .bt{background:#d1fae5;color:#065f46}
+  .arr{font-size:12px;color:#639922;transition:transform 0.2s;margin-top:2px;flex-shrink:0}
+  .cb{padding:16px;display:none;border-top:1px solid #e2edd8}
+  .cb.open{display:block}
+  .story-box{background:#f0fdf4;border-left:3px solid #4ade80;padding:10px 13px;margin-bottom:12px;border-radius:0 6px 6px 0}
+  .story-label{font-size:10px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px}
+  .story-text{font-size:12px;color:#166534;line-height:1.65}
+  .rt-box{background:#eff6ff;border-left:3px solid #60a5fa;padding:10px 13px;margin-bottom:12px;border-radius:0 6px 6px 0}
+  .rt-label{font-size:10px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px}
+  .rt-text{font-size:12px;color:#1e3a8a;line-height:1.65}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:14px 16px;font-size:12px;overflow-x:auto;line-height:1.75;font-family:'Cascadia Code','Fira Code',Consolas,monospace;margin-bottom:10px}
+  .kw{color:#f472b6}.cm{color:#64748b;font-style:italic}.st{color:#86efac}.num{color:#fb923c}.cl{color:#67e8f9}.fn{color:#a5b4fc}
+  .ex{font-size:13px;color:#374151;margin-top:10px;line-height:1.75}
+  .ex b{color:#1e3d08;font-weight:600}
+  .tip{font-size:12px;color:#166534;background:#f0fdf4;border-radius:6px;padding:8px 12px;margin-top:10px;border:1px solid #bbf7d0}
+  .warn{font-size:12px;color:#991b1b;background:#fef2f2;border-radius:6px;padding:8px 12px;margin-top:10px;border:1px solid #fecaca}
+  .info{font-size:12px;color:#1e40af;background:#eff6ff;border-radius:6px;padding:8px 12px;margin-top:10px;border:1px solid #bfdbfe}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .cbox{border-radius:8px;padding:10px 13px}
+  .cbox.red-c{background:#fef2f2;border:1px solid #fecaca}
+  .cbox.green-c{background:#f0fdf4;border:1px solid #bbf7d0}
+  .clabel{font-size:11px;font-weight:700;margin-bottom:5px}
+  .red-c .clabel{color:#991b1b}.green-c .clabel{color:#166534}
+  .cval{font-size:11px;font-family:Consolas,monospace;color:#374151;line-height:1.65}
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .pillar{border-radius:8px;padding:11px 13px}
+  .p1{background:#ede9fe;border:1px solid #c4b5fd}.p2{background:#d1fae5;border:1px solid #6ee7b7}
+  .p3{background:#fef3c7;border:1px solid #fde68a}.p4{background:#dbeafe;border:1px solid #93c5fd}
+  .p-title{font-size:12px;font-weight:700;margin-bottom:4px}
+  .p1 .p-title{color:#5b21b6}.p2 .p-title{color:#065f46}.p3 .p-title{color:#92400e}.p4 .p-title{color:#1e40af}
+  .p-text{font-size:11px;line-height:1.6}
+  .p1 .p-text{color:#4c1d95}.p2 .p-text{color:#064e3b}.p3 .p-text{color:#78350f}.p4 .p-text{color:#1e3a8a}
+  .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .fb{font-size:11px;padding:5px 10px;border-radius:5px;border:1px solid #d1d5db;background:#f9fafb;color:#374151;font-weight:500}
+  .fb.r{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+  .fb.g{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
+  .fb.a{background:#fef3c7;color:#92400e;border-color:#fde68a}
+  .fb.b{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+  .fa{color:#9ca3af;font-size:13px}
+  .rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+  .rbox{background:#f4f9f0;border:1px solid #e2edd8;border-radius:8px;padding:10px 13px}
+  .rlabel{font-size:10px;font-weight:700;color:#639922;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
+  .rval{font-size:11px;color:#374151;line-height:1.6}
+  .url-banner{background:#27500A;color:white;border-radius:10px;padding:14px 16px;text-align:center;margin-top:2rem}
+  .url-banner p{font-size:12px;opacity:0.8;margin-bottom:4px}
+  .url-banner strong{font-size:15px;font-family:Consolas,monospace}
+  @media(max-width:500px){.compare,.pillars,.rules-grid{grid-template-columns:1fr}.tabs-wrap{gap:0}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>☕ Java Complete Revision Guide</h1>
+  <p>Basics to Advanced · Real-world stories · Code + Examples · Built for fun learning</p>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tab on" onclick="sw('basics',this)">Basics</div>
+  <div class="tab" onclick="sw('oop',this)">OOP</div>
+  <div class="tab" onclick="sw('loops',this)">Loops & Arrays</div>
+  <div class="tab" onclick="sw('exc',this)">Exception Handling</div>
+  <div class="tab" onclick="sw('col',this)">Collections</div>
+  <div class="tab" onclick="sw('str',this)">Strings</div>
+  <div class="tab" onclick="sw('adv',this)">Advanced Java</div>
+  <div class="tab" onclick="sw('rules',this)">Key Rules</div>
+</div>
+
+<div class="main">
+
+<!-- BASICS -->
+<div id="basics" class="sec show">
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Hello World — the entry point</div><div class="story">Your first line to Java. Like saying "Hello" on day 1 of a new job.</div></div>
+      <div class="ch-right"><span class="badge bg">start here</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">public class</span> <span class="cl">HelloWorld</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+    System.out.<span class="fn">println</span>(<span class="st">"Hello, World!"</span>);
+  }
+}</pre>
+      <div class="ex"><b>public class HelloWorld</b> → class name must match the file name (HelloWorld.java)<br><b>main()</b> → JVM always starts execution here — it's the front door<br><b>System.out.println()</b> → print + newline · <b>print()</b> → no newline</div>
+      <div class="tip">☕ Rule: 1 file = 1 public class = file name must exactly match class name</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Data types — what kind of data?</div><div class="story">Like choosing the right container — eggs go in egg tray, not a suitcase.</div></div>
+      <div class="ch-right"><span class="badge bb">must know</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">int</span>     age      = <span class="num">25</span>;         <span class="cm">// whole numbers</span>
+<span class="kw">double</span>  price    = <span class="num">99.99</span>;      <span class="cm">// decimals</span>
+<span class="kw">char</span>    grade    = <span class="st">'A'</span>;        <span class="cm">// single character</span>
+<span class="kw">boolean</span> isPaid   = <span class="kw">true</span>;       <span class="cm">// true or false only</span>
+<span class="cl">String</span>  name     = <span class="st">"Sweeti"</span>;   <span class="cm">// text (capital S — it's a class!)</span></pre>
+      <div class="compare">
+        <div class="cbox red-c"><div class="clabel">❌ Wrong</div><div class="cval">String s = 'Hello'<br>int x = 3.5</div></div>
+        <div class="cbox green-c"><div class="clabel">✅ Correct</div><div class="cval">String s = "Hello"<br>double x = 3.5</div></div>
+      </div>
+      <div class="ex"><b>int, double, char, boolean</b> → primitives (lowercase)<br><b>String</b> → a class, not primitive. That's why it has methods like .length()</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">static vs non-static</div><div class="story">Static = canteen menu on the wall (same for everyone). Non-static = your personal order (your object's data).</div></div>
+      <div class="ch-right"><span class="badge bw">important</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">class</span> <span class="cl">Canteen</span> {
+  <span class="kw">static</span> <span class="cl">String</span> menu = <span class="st">"Vada Pav"</span>;  <span class="cm">// same for ALL objects</span>
+  <span class="cl">String</span> myOrder;                     <span class="cm">// different per person</span>
+
+  <span class="kw">static void</span> <span class="fn">showMenu</span>() {
+    System.out.<span class="fn">println</span>(menu);         <span class="cm">// no object needed</span>
+  }
+  <span class="kw">void</span> <span class="fn">showOrder</span>() {
+    System.out.<span class="fn">println</span>(myOrder);      <span class="cm">// needs object</span>
+  }
+}
+
+<span class="cl">Canteen</span>.<span class="fn">showMenu</span>();              <span class="cm">// ✅ direct class call</span>
+<span class="cl">Canteen</span> c = <span class="kw">new</span> <span class="cl">Canteen</span>();
+c.myOrder = <span class="st">"Chai"</span>;
+c.<span class="fn">showOrder</span>();                   <span class="cm">// ✅ via object</span></pre>
+      <div class="ex"><b>static</b> → belongs to the class (shared by all)<br><b>non-static</b> → belongs to each individual object<br><b>main() is static</b> → JVM calls it without creating any object</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Scanner — reading user input</div><div class="story">Like a cashier asking "What do you want?" and waiting for your reply.</div></div>
+      <div class="ch-right"><span class="badge bb">basics</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">import</span> java.util.Scanner;
+
+<span class="cl">Scanner</span> sc = <span class="kw">new</span> <span class="cl">Scanner</span>(System.in);
+
+System.out.<span class="fn">print</span>(<span class="st">"Enter name: "</span>);
+<span class="cl">String</span> name = sc.<span class="fn">next</span>();         <span class="cm">// reads one word</span>
+
+System.out.<span class="fn">print</span>(<span class="st">"Enter age: "</span>);
+<span class="kw">int</span> age = sc.<span class="fn">nextInt</span>();           <span class="cm">// reads integer</span>
+
+System.out.<span class="fn">print</span>(<span class="st">"Enter price: "</span>);
+<span class="kw">double</span> price = sc.<span class="fn">nextDouble</span>();  <span class="cm">// reads decimal</span>
+
+System.out.<span class="fn">println</span>(<span class="st">"Hi "</span> + name + <span class="st">", age "</span> + age);</pre>
+      <div class="warn">⚠️ Always import java.util.Scanner before using it</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- OOP -->
+<div id="oop" class="sec">
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Class & Object</div><div class="story">Class = blueprint of a house. Object = actual house built from it. Many houses, one blueprint.</div></div>
+      <div class="ch-right"><span class="badge bb">core OOP</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="rt-box"><div class="rt-label">Real-world analogy</div><div class="rt-text">Smartphone is a class. Your iPhone and your friend's Samsung are objects — both built from the same blueprint but with different data (brand, storage, color).</div></div>
+<pre><span class="kw">class</span> <span class="cl">Smartphone</span> {
+  <span class="cl">String</span> brand;
+  <span class="kw">int</span> storage;
+
+  <span class="kw">void</span> <span class="fn">call</span>(<span class="cl">String</span> number) {
+    System.out.<span class="fn">println</span>(brand + <span class="st">" calling "</span> + number);
+  }
+}
+
+<span class="cl">Smartphone</span> iphone = <span class="kw">new</span> <span class="cl">Smartphone</span>();
+iphone.brand = <span class="st">"Apple"</span>;
+iphone.storage = <span class="num">128</span>;
+iphone.<span class="fn">call</span>(<span class="st">"9876543210"</span>); <span class="cm">// Apple calling 9876543210</span>
+
+<span class="cl">Smartphone</span> samsung = <span class="kw">new</span> <span class="cl">Smartphone</span>();
+samsung.brand = <span class="st">"Samsung"</span>;
+samsung.<span class="fn">call</span>(<span class="st">"1234567890"</span>); <span class="cm">// Samsung calling 1234567890</span></pre>
+      <div class="ex"><b>class</b> → template · <b>new</b> → creates object in heap memory<br>Each object has its OWN copy of instance variables</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Constructor + this keyword</div><div class="story">Constructor = hotel setup person who arranges your room. this = "my own room's" belongings.</div></div>
+      <div class="ch-right"><span class="badge bw">important</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">class</span> <span class="cl">HotelRoom</span> {
+  <span class="kw">int</span> roomNumber;
+  <span class="cl">String</span> guestName;
+
+  <span class="cl">HotelRoom</span>(<span class="kw">int</span> roomNumber, <span class="cl">String</span> guestName) {
+    <span class="kw">this</span>.roomNumber = roomNumber; <span class="cm">// this.X = object's own variable</span>
+    <span class="kw">this</span>.guestName  = guestName;
+  }
+
+  <span class="kw">void</span> <span class="fn">welcome</span>() {
+    System.out.<span class="fn">println</span>(<span class="st">"Welcome "</span> + guestName + <span class="st">" to room "</span> + roomNumber);
+  }
+}
+
+<span class="cl">HotelRoom</span> r1 = <span class="kw">new</span> <span class="cl">HotelRoom</span>(<span class="num">101</span>, <span class="st">"Sweeti"</span>);
+<span class="cl">HotelRoom</span> r2 = <span class="kw">new</span> <span class="cl">HotelRoom</span>(<span class="num">202</span>, <span class="st">"Rahul"</span>);
+r1.<span class="fn">welcome</span>(); <span class="cm">// Welcome Sweeti to room 101</span>
+r2.<span class="fn">welcome</span>(); <span class="cm">// Welcome Rahul to room 202</span></pre>
+      <div class="ex"><b>Constructor</b> → runs automatically when you do new ClassName()<br><b>this.roomNumber</b> → the object's own variable · without this, Java gets confused between parameter and field</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Inheritance — extends</div><div class="story">Child inherits parent's traits but also has unique skills of their own.</div></div>
+      <div class="ch-right"><span class="badge br">interview fav</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="rt-box"><div class="rt-label">Real-world analogy</div><div class="rt-text">Employee is the parent. Manager and Developer both ARE employees but have extra roles. Manager can approveLeave(), Developer can writeCode() — but both can work() since that's inherited.</div></div>
+<pre><span class="kw">class</span> <span class="cl">Employee</span> {
+  <span class="cl">String</span> name;
+  <span class="kw">void</span> <span class="fn">work</span>() { System.out.<span class="fn">println</span>(name + <span class="st">" is working"</span>); }
+}
+
+<span class="kw">class</span> <span class="cl">Manager</span> <span class="kw">extends</span> <span class="cl">Employee</span> {
+  <span class="kw">void</span> <span class="fn">approveLeave</span>() { System.out.<span class="fn">println</span>(name + <span class="st">" approved leave"</span>); }
+}
+
+<span class="kw">class</span> <span class="cl">Developer</span> <span class="kw">extends</span> <span class="cl">Employee</span> {
+  <span class="kw">void</span> <span class="fn">writeCode</span>() { System.out.<span class="fn">println</span>(name + <span class="st">" is coding"</span>); }
+}
+
+<span class="cl">Manager</span> m = <span class="kw">new</span> <span class="cl">Manager</span>();
+m.name = <span class="st">"Priya"</span>;
+m.<span class="fn">work</span>();         <span class="cm">// inherited from Employee</span>
+m.<span class="fn">approveLeave</span>(); <span class="cm">// Manager's own</span></pre>
+      <div class="ex"><b>extends</b> → child gets all parent methods · Java allows only 1 parent class</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">4 Pillars of OOP</div><div class="story">The four superpowers that make Java object-oriented.</div></div>
+      <div class="ch-right"><span class="badge bp">must revise</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="pillars">
+        <div class="pillar p1"><div class="p-title">Encapsulation</div><div class="p-text">Hide data. Use private + getters/setters. Like a medicine bottle — you take from it but can't see the formula.</div></div>
+        <div class="pillar p2"><div class="p-title">Inheritance</div><div class="p-text">Child reuses parent's code via extends. Like inheriting your parent's house and building your own floor on top.</div></div>
+        <div class="pillar p3"><div class="p-title">Polymorphism</div><div class="p-text">Same method, different behavior. One remote controls TV, AC, fan — different action per device.</div></div>
+        <div class="pillar p4"><div class="p-title">Abstraction</div><div class="p-text">Hide HOW, show WHAT. You drive a car without knowing how the engine works internally.</div></div>
+      </div>
+<pre><span class="cm">// Encapsulation</span>
+<span class="kw">class</span> <span class="cl">BankAccount</span> {
+  <span class="kw">private double</span> balance;
+  <span class="kw">public double</span> <span class="fn">getBalance</span>() { <span class="kw">return</span> balance; }
+  <span class="kw">public void</span> <span class="fn">deposit</span>(<span class="kw">double</span> amt) { <span class="kw">if</span>(amt > <span class="num">0</span>) balance += amt; }
+}
+
+<span class="cm">// Polymorphism (overriding)</span>
+<span class="kw">class</span> <span class="cl">Animal</span> { <span class="kw">void</span> <span class="fn">sound</span>(){ System.out.<span class="fn">println</span>(<span class="st">"..."</span>); } }
+<span class="kw">class</span> <span class="cl">Dog</span> <span class="kw">extends</span> <span class="cl">Animal</span> {
+  @Override <span class="kw">void</span> <span class="fn">sound</span>(){ System.out.<span class="fn">println</span>(<span class="st">"Woof!"</span>); }
+}
+<span class="cl">Animal</span> a = <span class="kw">new</span> <span class="cl">Dog</span>(); a.<span class="fn">sound</span>(); <span class="cm">// Woof!</span></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Abstract class vs Interface</div><div class="story">Abstract = partial blueprint (half-built house plan). Interface = a job contract — here's what you MUST do.</div></div>
+      <div class="ch-right"><span class="badge bp">advanced OOP</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="compare">
+        <div class="cbox green-c"><div class="clabel">Abstract class</div><div class="cval">Can have code + abstract methods<br>extends (1 parent only)<br>Has constructors<br>Use: partial default behavior</div></div>
+        <div class="cbox" style="background:#f5f3ff;border:1px solid #c4b5fd"><div class="clabel" style="color:#5b21b6">Interface</div><div class="cval" style="color:#4c1d95">Only method signatures<br>implements (multiple allowed!)<br>No constructors<br>Use: define a contract</div></div>
+      </div>
+<pre><span class="kw">abstract class</span> <span class="cl">Vehicle</span> {
+  <span class="kw">abstract void</span> <span class="fn">start</span>();           <span class="cm">// must override</span>
+  <span class="kw">void</span> <span class="fn">stop</span>() { System.out.<span class="fn">println</span>(<span class="st">"Stopped"</span>); } <span class="cm">// ready to use</span>
+}
+
+<span class="kw">interface</span> <span class="cl">GPS</span>     { <span class="kw">void</span> <span class="fn">navigate</span>(<span class="cl">String</span> dest); }
+<span class="kw">interface</span> <span class="cl">Bluetooth</span> { <span class="kw">void</span> <span class="fn">connect</span>(<span class="cl">String</span> device); }
+
+<span class="kw">class</span> <span class="cl">Car</span> <span class="kw">extends</span> <span class="cl">Vehicle</span> <span class="kw">implements</span> <span class="cl">GPS</span>, <span class="cl">Bluetooth</span> {
+  <span class="kw">public void</span> <span class="fn">start</span>()   { System.out.<span class="fn">println</span>(<span class="st">"Car started"</span>); }
+  <span class="kw">public void</span> <span class="fn">navigate</span>(<span class="cl">String</span> d) { System.out.<span class="fn">println</span>(<span class="st">"Going to "</span>+d); }
+  <span class="kw">public void</span> <span class="fn">connect</span>(<span class="cl">String</span> dev) { System.out.<span class="fn">println</span>(<span class="st">"Connected: "</span>+dev); }
+}</pre>
+      <div class="tip">💡 Car extends 1 abstract class but implements multiple interfaces — that's the power of interfaces!</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- LOOPS -->
+<div id="loops" class="sec">
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">for, while, do-while loops</div><div class="story">for = you know how many rounds. while = run till stock lasts. do-while = taste first, then decide to continue.</div></div>
+      <div class="ch-right"><span class="badge bb">must know</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="cm">// for — known count (5 overs of cricket)</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">5</span>; i++) {
+  System.out.<span class="fn">print</span>(i + <span class="st">" "</span>);
+} <span class="cm">// 1 2 3 4 5</span>
+
+<span class="cm">// while — unknown count (sell till stock finishes)</span>
+<span class="kw">int</span> stock = <span class="num">3</span>;
+<span class="kw">while</span> (stock > <span class="num">0</span>) {
+  System.out.<span class="fn">println</span>(<span class="st">"Sold one! Remaining: "</span> + stock);
+  stock--;
+}
+
+<span class="cm">// do-while — always runs at least ONCE (try food first)</span>
+<span class="kw">int</span> tries = <span class="num">0</span>;
+<span class="kw">do</span> {
+  System.out.<span class="fn">println</span>(<span class="st">"Trying dish..."</span>);
+  tries++;
+} <span class="kw">while</span> (tries < <span class="num">2</span>);</pre>
+      <div class="ex"><b>for</b> → best when count is known · <b>while</b> → condition-based · <b>do-while</b> → executes at least once</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Arrays — store multiple values</div><div class="story">Array = train with numbered compartments. Each seat holds one value. Seats start at 0!</div></div>
+      <div class="ch-right"><span class="badge bb">important</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">int</span>[] seats = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>};
+
+System.out.<span class="fn">println</span>(seats[<span class="num">0</span>]);  <span class="cm">// 10 (first)</span>
+System.out.<span class="fn">println</span>(seats[<span class="num">4</span>]);  <span class="cm">// 50 (last)</span>
+
+<span class="cm">// regular for loop</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; seats.length; i++) {
+  System.out.<span class="fn">print</span>(seats[i] + <span class="st">" "</span>);
+}
+
+<span class="cm">// for-each (cleaner)</span>
+<span class="kw">for</span> (<span class="kw">int</span> s : seats) {
+  System.out.<span class="fn">print</span>(s + <span class="st">" "</span>);
+}
+
+<span class="cm">// 2D array (like a marks table)</span>
+<span class="kw">int</span>[][] marks = { {<span class="num">90</span>,<span class="num">85</span>}, {<span class="num">75</span>,<span class="num">80</span>}, {<span class="num">95</span>,<span class="num">92</span>} };
+System.out.<span class="fn">println</span>(marks[<span class="num">0</span>][<span class="num">1</span>]); <span class="cm">// 85</span></pre>
+      <div class="warn">⚠️ ArrayIndexOutOfBoundsException → you tried to access an index that doesn't exist</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">break, continue, nested loops</div><div class="story">break = fire alarm — everyone exits. continue = skip one student during attendance roll call.</div></div>
+      <div class="ch-right"><span class="badge bw">logic</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="cm">// break — stop the loop immediately</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">10</span>; i++) {
+  <span class="kw">if</span> (i == <span class="num">5</span>) <span class="kw">break</span>;
+  System.out.<span class="fn">print</span>(i + <span class="st">" "</span>);
+} <span class="cm">// 1 2 3 4</span>
+
+<span class="cm">// continue — skip this iteration</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">6</span>; i++) {
+  <span class="kw">if</span> (i % <span class="num">2</span> == <span class="num">0</span>) <span class="kw">continue</span>;
+  System.out.<span class="fn">print</span>(i + <span class="st">" "</span>);
+} <span class="cm">// 1 3 5</span>
+
+<span class="cm">// nested loop (multiplication table)</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">3</span>; i++) {
+  <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">1</span>; j <= <span class="num">3</span>; j++) {
+    System.out.<span class="fn">print</span>(i*j + <span class="st">"\t"</span>);
+  }
+  System.out.<span class="fn">println</span>();
+}</pre>
+    </div>
+  </div>
+
+</div>
+
+<!-- EXCEPTIONS -->
+<div id="exc" class="sec">
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">What is an Exception?</div><div class="story">Like a speed bump — ignore it and your car breaks. Handle it and you drive safe.</div></div>
+      <div class="ch-right"><span class="badge bb">concept</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="flow">
+        <div class="fb b">code runs</div><div class="fa">→</div>
+        <div class="fb r">error occurs</div><div class="fa">→</div>
+        <div class="fb a">exception thrown</div><div class="fa">→</div>
+        <div class="fb g">catch handles it</div>
+      </div>
+      <div class="ex"><b>Without try-catch</b>: program crashes with red error<br><b>With try-catch</b>: you handle it gracefully and keep going</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">try-catch-finally</div><div class="story">Swiggy order: try paying → if fails, show error (catch) → finally hide the loading spinner no matter what.</div></div>
+      <div class="ch-right"><span class="badge bg">must know</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="story-box"><div class="story-label">Real-world</div><div class="story-text">Like a UPI payment: try the transaction → if balance is insufficient (exception), show "Payment failed" message (catch) → finally close the payment dialog whether it worked or not.</div></div>
+<pre><span class="kw">public class</span> <span class="cl">PaymentApp</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+    <span class="kw">try</span> {
+      <span class="kw">int</span> balance = <span class="num">100</span>;
+      <span class="kw">int</span> orderAmt = <span class="num">500</span>;
+      <span class="kw">if</span> (orderAmt > balance) {
+        <span class="kw">throw new</span> <span class="cl">Exception</span>(<span class="st">"Insufficient balance!"</span>);
+      }
+      System.out.<span class="fn">println</span>(<span class="st">"Order placed!"</span>);
+    } <span class="kw">catch</span> (<span class="cl">Exception</span> e) {
+      System.out.<span class="fn">println</span>(<span class="st">"Failed: "</span> + e.<span class="fn">getMessage</span>());
+    } <span class="kw">finally</span> {
+      System.out.<span class="fn">println</span>(<span class="st">"Loading spinner hidden."</span>); <span class="cm">// always runs</span>
+    }
+  }
+}</pre>
+      <div class="ex"><b>try</b> → risky code · <b>catch(e)</b> → handles error · <b>finally</b> → ALWAYS runs (cleanup)<br><b>e.getMessage()</b> → what went wrong as text</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Multiple catch + common exceptions</div><div class="story">Different problems, different handlers — like separate helplines for billing vs technical issues.</div></div>
+      <div class="ch-right"><span class="badge bw">important</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">try</span> {
+  <span class="cl">String</span> input = <span class="st">"abc"</span>;
+  <span class="kw">int</span> num = <span class="cl">Integer</span>.<span class="fn">parseInt</span>(input); <span class="cm">// NumberFormatException</span>
+
+  <span class="kw">int</span>[] arr = <span class="kw">new int</span>[<span class="num">3</span>];
+  arr[<span class="num">10</span>] = <span class="num">5</span>;                        <span class="cm">// ArrayIndexOutOfBoundsException</span>
+
+} <span class="kw">catch</span> (<span class="cl">NumberFormatException</span> e) {
+  System.out.<span class="fn">println</span>(<span class="st">"Not a valid number: "</span> + e.<span class="fn">getMessage</span>());
+} <span class="kw">catch</span> (<span class="cl">ArrayIndexOutOfBoundsException</span> e) {
+  System.out.<span class="fn">println</span>(<span class="st">"Array index error!"</span>);
+} <span class="kw">catch</span> (<span class="cl">Exception</span> e) {           <span class="cm">// generic — always LAST</span>
+  System.out.<span class="fn">println</span>(<span class="st">"Unknown: "</span> + e.<span class="fn">getMessage</span>());
+}</pre>
+      <div class="warn">⚠️ Never put catch(Exception e) first — it swallows all specific exceptions below it</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">throw vs throws — custom validation</div><div class="story">throw = raising your hand to report a problem. throws = warning label on a method saying "I might cause trouble".</div></div>
+      <div class="ch-right"><span class="badge bp">advanced</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">static void</span> <span class="fn">validateAge</span>(<span class="kw">int</span> age) <span class="kw">throws</span> <span class="cl">IllegalArgumentException</span> {
+  <span class="kw">if</span> (age &lt; <span class="num">0</span> || age > <span class="num">120</span>) {
+    <span class="kw">throw new</span> <span class="cl">IllegalArgumentException</span>(<span class="st">"Invalid age: "</span> + age);
+  }
+  System.out.<span class="fn">println</span>(<span class="st">"Valid age: "</span> + age);
+}
+
+<span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+  <span class="kw">try</span> {
+    <span class="fn">validateAge</span>(<span class="num">25</span>);  <span class="cm">// Valid age: 25</span>
+    <span class="fn">validateAge</span>(-<span class="num">5</span>);  <span class="cm">// throws exception</span>
+  } <span class="kw">catch</span> (<span class="cl">IllegalArgumentException</span> e) {
+    System.out.<span class="fn">println</span>(<span class="st">"Error: "</span> + e.<span class="fn">getMessage</span>());
+  }
+}</pre>
+      <div class="ex"><b>throw</b> → manually fires an exception · <b>throws</b> → warns the caller<br>Use for data validation and enforcing business rules</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- COLLECTIONS -->
+<div id="col" class="sec">
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">ArrayList — dynamic list</div><div class="story">Array = fixed 6-seat auto. ArrayList = flexible bus that can keep adding or removing seats.</div></div>
+      <div class="ch-right"><span class="badge bg">most used</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="story-box"><div class="story-label">Real-world</div><div class="story-text">JioMart cart: items keep getting added/removed. You can't fix the cart size at the start — ArrayList handles this perfectly with a flexible, auto-growing list.</div></div>
+<pre><span class="kw">import</span> java.util.ArrayList;
+
+<span class="cl">ArrayList</span>&lt;<span class="cl">String</span>&gt; cart = <span class="kw">new</span> <span class="cl">ArrayList</span>&lt;&gt;();
+cart.<span class="fn">add</span>(<span class="st">"Milk"</span>);
+cart.<span class="fn">add</span>(<span class="st">"Bread"</span>);
+cart.<span class="fn">add</span>(<span class="st">"Eggs"</span>);
+
+System.out.<span class="fn">println</span>(cart.<span class="fn">get</span>(<span class="num">0</span>));          <span class="cm">// Milk</span>
+System.out.<span class="fn">println</span>(cart.<span class="fn">size</span>());         <span class="cm">// 3</span>
+System.out.<span class="fn">println</span>(cart.<span class="fn">contains</span>(<span class="st">"Bread"</span>)); <span class="cm">// true</span>
+cart.<span class="fn">remove</span>(<span class="st">"Bread"</span>);
+cart.<span class="fn">set</span>(<span class="num">0</span>, <span class="st">"Butter"</span>);                 <span class="cm">// update</span>
+
+<span class="kw">for</span> (<span class="cl">String</span> item : cart) {
+  System.out.<span class="fn">println</span>(item);
+}</pre>
+      <div class="compare">
+        <div class="cbox red-c"><div class="clabel">Array (fixed)</div><div class="cval">int[] a = new int[5]<br>Size locked forever<br>No add/remove methods</div></div>
+        <div class="cbox green-c"><div class="clabel">ArrayList (flexible)</div><div class="cval">ArrayList&lt;Integer&gt; a<br>Grows/shrinks freely<br>add, remove, size, get</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">HashMap — key-value store</div><div class="story">Like a phone book: look up by name (key), instantly get their number (value).</div></div>
+      <div class="ch-right"><span class="badge bg">most used</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="story-box"><div class="story-label">Real-world</div><div class="story-text">POS system at JioMart: SKU code (key) → product details (value). Scan a barcode, instantly get the product name, price, stock quantity.</div></div>
+<pre><span class="kw">import</span> java.util.HashMap;
+
+<span class="cl">HashMap</span>&lt;<span class="cl">String</span>, <span class="cl">Integer</span>&gt; stock = <span class="kw">new</span> <span class="cl">HashMap</span>&lt;&gt;();
+stock.<span class="fn">put</span>(<span class="st">"SKU001"</span>, <span class="num">150</span>);
+stock.<span class="fn">put</span>(<span class="st">"SKU002"</span>, <span class="num">80</span>);
+
+System.out.<span class="fn">println</span>(stock.<span class="fn">get</span>(<span class="st">"SKU001"</span>));         <span class="cm">// 150</span>
+System.out.<span class="fn">println</span>(stock.<span class="fn">containsKey</span>(<span class="st">"SKU002"</span>)); <span class="cm">// true</span>
+stock.<span class="fn">put</span>(<span class="st">"SKU001"</span>, <span class="num">145</span>);  <span class="cm">// update same key</span>
+stock.<span class="fn">remove</span>(<span class="st">"SKU002"</span>);
+
+<span class="kw">for</span> (<span class="cl">String</span> sku : stock.<span class="fn">keySet</span>()) {
+  System.out.<span class="fn">println</span>(sku + <span class="st">" → "</span> + stock.<span class="fn">get</span>(sku));
+}</pre>
+      <div class="ex"><b>put(key,val)</b> → add or update · <b>get(key)</b> → fetch · <b>keySet()</b> → all keys<br>Keys must be unique — same key replaces old value</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">HashSet — no duplicates allowed</div><div class="story">Like a unique visitor list at an event — same person cannot enter twice.</div></div>
+      <div class="ch-right"><span class="badge bb">useful</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">import</span> java.util.HashSet;
+
+<span class="cl">HashSet</span>&lt;<span class="cl">String</span>&gt; visitors = <span class="kw">new</span> <span class="cl">HashSet</span>&lt;&gt;();
+visitors.<span class="fn">add</span>(<span class="st">"Alice"</span>);
+visitors.<span class="fn">add</span>(<span class="st">"Bob"</span>);
+visitors.<span class="fn">add</span>(<span class="st">"Alice"</span>);   <span class="cm">// duplicate — silently ignored!</span>
+
+System.out.<span class="fn">println</span>(visitors.<span class="fn">size</span>());           <span class="cm">// 2</span>
+System.out.<span class="fn">println</span>(visitors.<span class="fn">contains</span>(<span class="st">"Bob"</span>));  <span class="cm">// true</span>
+
+<span class="kw">for</span> (<span class="cl">String</span> v : visitors) System.out.<span class="fn">println</span>(v);</pre>
+      <div class="ex"><b>HashSet</b> → no duplicates, no guaranteed order · cannot use get(0)<br>Great for: removing duplicates, fast "does this exist?" checks</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Collections utility — sort, min, max, shuffle</div><div class="story">Like a helper who sorts your bookshelf, finds the thickest book, or shuffles a playlist for you.</div></div>
+      <div class="ch-right"><span class="badge bt">handy</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="cl">ArrayList</span>&lt;<span class="cl">Integer</span>&gt; scores = <span class="kw">new</span> <span class="cl">ArrayList</span>&lt;&gt;();
+scores.<span class="fn">add</span>(<span class="num">85</span>); scores.<span class="fn">add</span>(<span class="num">42</span>); scores.<span class="fn">add</span>(<span class="num">97</span>); scores.<span class="fn">add</span>(<span class="num">61</span>);
+
+<span class="cl">Collections</span>.<span class="fn">sort</span>(scores);       <span class="cm">// [42, 61, 85, 97]</span>
+<span class="cl">Collections</span>.<span class="fn">reverse</span>(scores);    <span class="cm">// [97, 85, 61, 42]</span>
+<span class="cl">Collections</span>.<span class="fn">shuffle</span>(scores);    <span class="cm">// random order</span>
+System.out.<span class="fn">println</span>(<span class="cl">Collections</span>.<span class="fn">max</span>(scores)); <span class="cm">// highest</span>
+System.out.<span class="fn">println</span>(<span class="cl">Collections</span>.<span class="fn">min</span>(scores)); <span class="cm">// lowest</span></pre>
+      <div class="tip">💡 Collections (capital C) is a utility class — not a data structure itself</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- STRINGS -->
+<div id="str" class="sec">
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">String methods — complete reference</div><div class="story">Strings are everywhere — usernames, addresses, product names. These methods are your daily tools.</div></div>
+      <div class="ch-right"><span class="badge bg">daily use</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="cl">String</span> s = <span class="st">"  Hello Java  "</span>;
+
+s.<span class="fn">length</span>()                    <span class="cm">// 14 (with spaces)</span>
+s.<span class="fn">trim</span>()                      <span class="cm">// "Hello Java"</span>
+s.<span class="fn">toUpperCase</span>()               <span class="cm">// "HELLO JAVA"</span>
+s.<span class="fn">toLowerCase</span>()               <span class="cm">// "hello java"</span>
+s.<span class="fn">charAt</span>(<span class="num">2</span>)                   <span class="cm">// 'H' (after trim)</span>
+s.<span class="fn">indexOf</span>(<span class="st">"Java"</span>)             <span class="cm">// 6</span>
+s.<span class="fn">contains</span>(<span class="st">"Hello"</span>)           <span class="cm">// true</span>
+s.<span class="fn">replace</span>(<span class="st">"Java"</span>, <span class="st">"World"</span>)    <span class="cm">// "Hello World"</span>
+s.<span class="fn">substring</span>(<span class="num">0</span>, <span class="num">5</span>)             <span class="cm">// "Hello"</span>
+s.<span class="fn">split</span>(<span class="st">" "</span>)                  <span class="cm">// ["Hello", "Java"]</span>
+s.<span class="fn">startsWith</span>(<span class="st">"Hello"</span>)         <span class="cm">// true</span>
+s.<span class="fn">isEmpty</span>()                   <span class="cm">// false</span>
+s.<span class="fn">equals</span>(<span class="st">"Hello Java"</span>)        <span class="cm">// false (has spaces)</span>
+s.<span class="fn">trim</span>().<span class="fn">equals</span>(<span class="st">"Hello Java"</span>) <span class="cm">// true</span></pre>
+      <div class="warn">⚠️ Use .equals() to compare Strings — NEVER use == (it compares memory address, not content)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Reverse a string + Palindrome</div><div class="story">Reading "MADAM" backwards — it's still MADAM. That's a palindrome!</div></div>
+      <div class="ch-right"><span class="badge bw">interview fav</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="cl">String</span> s = <span class="st">"madam"</span>;
+
+<span class="cm">// Reverse using StringBuilder</span>
+<span class="cl">String</span> rev = <span class="kw">new</span> <span class="cl">StringBuilder</span>(s).<span class="fn">reverse</span>().<span class="fn">toString</span>();
+System.out.<span class="fn">println</span>(rev); <span class="cm">// madam</span>
+
+<span class="cm">// Palindrome check</span>
+<span class="kw">if</span> (s.<span class="fn">equals</span>(rev)) System.out.<span class="fn">println</span>(<span class="st">"Palindrome!"</span>);
+<span class="kw">else</span> System.out.<span class="fn">println</span>(<span class="st">"Not a palindrome"</span>);
+
+<span class="cm">// Manual reverse (show your logic in interviews!)</span>
+<span class="cl">String</span> manual = <span class="st">""</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = s.<span class="fn">length</span>()-<span class="num">1</span>; i >= <span class="num">0</span>; i--) {
+  manual += s.<span class="fn">charAt</span>(i);
+}
+System.out.<span class="fn">println</span>(manual);</pre>
+      <div class="tip">💡 Palindromes: madam, racecar, level, 121, 1221</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">StringBuilder — mutable strings</div><div class="story">String = writing on paper (every change = new paper). StringBuilder = whiteboard (erase and rewrite same board).</div></div>
+      <div class="ch-right"><span class="badge bp">performance</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="cm">// String in loop — SLOW (new object each time)</span>
+<span class="cl">String</span> result = <span class="st">""</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) result += i;
+
+<span class="cm">// StringBuilder in loop — FAST</span>
+<span class="cl">StringBuilder</span> sb = <span class="kw">new</span> <span class="cl">StringBuilder</span>();
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) sb.<span class="fn">append</span>(i);
+System.out.<span class="fn">println</span>(sb.<span class="fn">toString</span>()); <span class="cm">// 01234</span>
+
+sb.<span class="fn">insert</span>(<span class="num">2</span>, <span class="st">"-"</span>);    <span class="cm">// 01-234</span>
+sb.<span class="fn">delete</span>(<span class="num">0</span>, <span class="num">2</span>);     <span class="cm">// -234</span>
+sb.<span class="fn">reverse</span>();        <span class="cm">// 432-</span></pre>
+      <div class="compare">
+        <div class="cbox red-c"><div class="clabel">String (immutable)</div><div class="cval">New object on every change<br>Slow in loops<br>Simple text use</div></div>
+        <div class="cbox green-c"><div class="clabel">StringBuilder (mutable)</div><div class="cval">Same object modified<br>Fast in loops<br>Heavy string editing</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ADVANCED -->
+<div id="adv" class="sec">
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Generics — type-safe code</div><div class="story">Like a lunchbox designed for a specific food type — a "Rice box" won't accidentally hold soup.</div></div>
+      <div class="ch-right"><span class="badge bp">advanced</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="rt-box"><div class="rt-label">Real-world</div><div class="rt-text">A JioMart cart should only hold Products, not random objects. Generics enforce this at compile time — you catch type bugs early, not at runtime when the damage is done.</div></div>
+<pre><span class="cm">// Without Generics (risky)</span>
+<span class="cl">ArrayList</span> list = <span class="kw">new</span> <span class="cl">ArrayList</span>();
+list.<span class="fn">add</span>(<span class="st">"Hello"</span>);
+list.<span class="fn">add</span>(<span class="num">123</span>);
+<span class="cl">String</span> s = (<span class="cl">String</span>) list.<span class="fn">get</span>(<span class="num">1</span>); <span class="cm">// CRASH at runtime!</span>
+
+<span class="cm">// With Generics (safe — type locked at compile time)</span>
+<span class="cl">ArrayList</span>&lt;<span class="cl">String</span>&gt; names = <span class="kw">new</span> <span class="cl">ArrayList</span>&lt;&gt;();
+names.<span class="fn">add</span>(<span class="st">"Sweeti"</span>);
+<span class="cm">// names.add(123); // compile error — caught early!</span>
+
+<span class="cm">// Generic method (works with any type)</span>
+<span class="kw">static</span> &lt;T&gt; <span class="kw">void</span> <span class="fn">print</span>(T value) {
+  System.out.<span class="fn">println</span>(<span class="st">"Value: "</span> + value);
+}
+<span class="fn">print</span>(<span class="st">"Hello"</span>);  <span class="fn">print</span>(<span class="num">42</span>);  <span class="fn">print</span>(<span class="num">3.14</span>);</pre>
+      <div class="ex"><b>&lt;T&gt;</b> → type placeholder · <b>ArrayList&lt;String&gt;</b> → only accepts Strings<br>Generics = type safety + no casting needed</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Lambda expressions (Java 8)</div><div class="story">Lambda = shortcut for small functions. Like a WhatsApp quick reply instead of typing a full message.</div></div>
+      <div class="ch-right"><span class="badge bp">modern Java</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="rt-box"><div class="rt-label">Real-world</div><div class="rt-text">Sorting JioMart products by price: instead of writing a full Comparator class (10 lines), lambda does it in one line. Same result, way less code.</div></div>
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="cl">List</span>&lt;<span class="cl">String</span>&gt; names = <span class="cl">Arrays</span>.<span class="fn">asList</span>(<span class="st">"Zara"</span>, <span class="st">"Aarav"</span>, <span class="st">"Priya"</span>);
+
+<span class="cm">// Old way (verbose)</span>
+<span class="cl">Collections</span>.<span class="fn">sort</span>(names, <span class="kw">new</span> <span class="cl">Comparator</span>&lt;<span class="cl">String</span>&gt;() {
+  <span class="kw">public int</span> <span class="fn">compare</span>(<span class="cl">String</span> a, <span class="cl">String</span> b) { <span class="kw">return</span> a.<span class="fn">compareTo</span>(b); }
+});
+
+<span class="cm">// Lambda way (clean!)</span>
+<span class="cl">Collections</span>.<span class="fn">sort</span>(names, (a, b) -> a.<span class="fn">compareTo</span>(b));
+
+<span class="cm">// Even shorter</span>
+names.<span class="fn">sort</span>(<span class="cl">String</span>::compareTo);
+
+<span class="cm">// Lambda with forEach</span>
+names.<span class="fn">forEach</span>(name -> System.out.<span class="fn">println</span>(<span class="st">"Hello "</span> + name));</pre>
+      <div class="ex"><b>(params) -> body</b> → lambda syntax · reads as "goes to" or "does"<br>Lambdas work with functional interfaces (interfaces with exactly 1 method)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Streams API (Java 8)</div><div class="story">Stream = a data pipeline. Your data enters, operations apply one by one, result comes out clean.</div></div>
+      <div class="ch-right"><span class="badge bp">modern Java</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="story-box"><div class="story-label">Real-world</div><div class="story-text">Filter orders above ₹500, apply 10% discount, find top 3 by amount, get total — all in one readable chain. Streams replace messy for-loops with clean pipelines.</div></div>
+<pre><span class="kw">import</span> java.util.*;
+<span class="kw">import</span> java.util.stream.*;
+
+<span class="cl">List</span>&lt;<span class="cl">Integer</span>&gt; orders = <span class="cl">Arrays</span>.<span class="fn">asList</span>(<span class="num">500</span>,<span class="num">200</span>,<span class="num">1500</span>,<span class="num">300</span>,<span class="num">800</span>,<span class="num">1200</span>);
+
+<span class="cm">// filter — only orders > 500</span>
+<span class="cl">List</span>&lt;<span class="cl">Integer</span>&gt; big = orders.<span class="fn">stream</span>()
+  .<span class="fn">filter</span>(o -> o > <span class="num">500</span>)
+  .<span class="fn">collect</span>(<span class="cl">Collectors</span>.<span class="fn">toList</span>());
+System.out.<span class="fn">println</span>(big); <span class="cm">// [1500, 800, 1200]</span>
+
+<span class="cm">// top 3 highest orders</span>
+orders.<span class="fn">stream</span>()
+  .<span class="fn">sorted</span>(<span class="cl">Comparator</span>.<span class="fn">reverseOrder</span>())
+  .<span class="fn">limit</span>(<span class="num">3</span>)
+  .<span class="fn">forEach</span>(System.out::println);
+
+<span class="cm">// total sum using reduce</span>
+<span class="kw">int</span> total = orders.<span class="fn">stream</span>()
+  .<span class="fn">reduce</span>(<span class="num">0</span>, <span class="cl">Integer</span>::sum);
+System.out.<span class="fn">println</span>(<span class="st">"Total: "</span> + total); <span class="cm">// 4500</span></pre>
+      <div class="ex"><b>filter()</b> → keep matching · <b>map()</b> → transform each · <b>sorted()</b> → order<br><b>collect()</b> → gather result · <b>reduce()</b> → combine into one<br>Streams never modify the original list</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Optional — handle null safely</div><div class="story">Like a gift box that might be empty. Don't open blindly — check if it has something first.</div></div>
+      <div class="ch-right"><span class="badge bt">Java 8</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="rt-box"><div class="rt-label">Real-world</div><div class="rt-text">DB query for a user — they might not exist. Old way crashes with NullPointerException. Optional forces you to handle the "not found" case safely and explicitly.</div></div>
+<pre><span class="kw">import</span> java.util.Optional;
+
+<span class="cm">// Old risky way</span>
+<span class="cl">String</span> user = <span class="fn">getUserFromDB</span>(); <span class="cm">// might be null</span>
+System.out.<span class="fn">println</span>(user.<span class="fn">toUpperCase</span>()); <span class="cm">// NPE CRASH!</span>
+
+<span class="cm">// Optional — safe way</span>
+<span class="cl">Optional</span>&lt;<span class="cl">String</span>&gt; optUser = <span class="cl">Optional</span>.<span class="fn">ofNullable</span>(<span class="fn">getUserFromDB</span>());
+
+<span class="kw">if</span> (optUser.<span class="fn">isPresent</span>()) {
+  System.out.<span class="fn">println</span>(optUser.<span class="fn">get</span>().<span class="fn">toUpperCase</span>());
+}
+
+<span class="cm">// Even better — use orElse for default</span>
+<span class="cl">String</span> name = optUser.<span class="fn">orElse</span>(<span class="st">"Guest"</span>);
+System.out.<span class="fn">println</span>(name); <span class="cm">// Guest (if null)</span>
+
+<span class="cm">// One-liner</span>
+optUser.<span class="fn">map</span>(<span class="cl">String</span>::toUpperCase)
+       .<span class="fn">ifPresent</span>(System.out::println);
+
+<span class="kw">static</span> <span class="cl">String</span> <span class="fn">getUserFromDB</span>() { <span class="kw">return null</span>; }</pre>
+      <div class="ex"><b>Optional.ofNullable(x)</b> → wraps value or null · <b>orElse()</b> → default if empty<br>Eliminates most NullPointerExceptions in production code</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">Multithreading basics</div><div class="story">Multiple chefs in a kitchen — each chef (thread) works on a different dish at the same time.</div></div>
+      <div class="ch-right"><span class="badge br">advanced</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="story-box"><div class="story-label">Real-world</div><div class="story-text">Zomato app: while you browse the menu (thread 1), it fetches restaurant reviews (thread 2) and checks delivery availability (thread 3) — all simultaneously. That's multithreading.</div></div>
+<pre><span class="cm">// Method 1: extend Thread</span>
+<span class="kw">class</span> <span class="cl">Chef</span> <span class="kw">extends</span> <span class="cl">Thread</span> {
+  <span class="cl">String</span> dish;
+  <span class="cl">Chef</span>(<span class="cl">String</span> d) { dish = d; }
+
+  <span class="kw">public void</span> <span class="fn">run</span>() {
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">3</span>; i++)
+      System.out.<span class="fn">println</span>(dish + <span class="st">" step "</span> + i);
+  }
+}
+
+<span class="cm">// Method 2: implement Runnable (preferred)</span>
+<span class="kw">class</span> <span class="cl">Waiter</span> <span class="kw">implements</span> <span class="cl">Runnable</span> {
+  <span class="kw">public void</span> <span class="fn">run</span>() { System.out.<span class="fn">println</span>(<span class="st">"Waiter serving..."</span>); }
+}
+
+<span class="kw">public class</span> <span class="cl">Kitchen</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+    <span class="cl">Chef</span> c1 = <span class="kw">new</span> <span class="cl">Chef</span>(<span class="st">"Pasta"</span>);
+    <span class="cl">Chef</span> c2 = <span class="kw">new</span> <span class="cl">Chef</span>(<span class="st">"Pizza"</span>);
+    c1.<span class="fn">start</span>();   <span class="cm">// both run simultaneously!</span>
+    c2.<span class="fn">start</span>();
+
+    <span class="cl">Thread</span> waiter = <span class="kw">new</span> <span class="cl">Thread</span>(<span class="kw">new</span> <span class="cl">Waiter</span>());
+    waiter.<span class="fn">start</span>();
+  }
+}</pre>
+      <div class="ex"><b>run()</b> → what the thread does · <b>start()</b> → launches it<br><b>Runnable</b> preferred (class can implement multiple interfaces)<br>Thread execution order is not guaranteed — OS decides</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">File I/O — read & write files</div><div class="story">Like reading a notebook and writing your own notes into it. Java can do this with any text file.</div></div>
+      <div class="ch-right"><span class="badge bt">practical</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+<pre><span class="kw">import</span> java.io.*;
+
+<span class="cm">// WRITE to a file</span>
+<span class="kw">try</span> (<span class="cl">BufferedWriter</span> bw = <span class="kw">new</span> <span class="cl">BufferedWriter</span>(
+       <span class="kw">new</span> <span class="cl">FileWriter</span>(<span class="st">"orders.txt"</span>))) {
+  bw.<span class="fn">write</span>(<span class="st">"Order #1: Milk, Bread"</span>);
+  bw.<span class="fn">newLine</span>();
+  bw.<span class="fn">write</span>(<span class="st">"Order #2: Eggs, Butter"</span>);
+} <span class="kw">catch</span> (<span class="cl">IOException</span> e) {
+  System.out.<span class="fn">println</span>(<span class="st">"Write error: "</span> + e.<span class="fn">getMessage</span>());
+}
+
+<span class="cm">// READ from a file</span>
+<span class="kw">try</span> (<span class="cl">BufferedReader</span> br = <span class="kw">new</span> <span class="cl">BufferedReader</span>(
+       <span class="kw">new</span> <span class="cl">FileReader</span>(<span class="st">"orders.txt"</span>))) {
+  <span class="cl">String</span> line;
+  <span class="kw">while</span> ((line = br.<span class="fn">readLine</span>()) != <span class="kw">null</span>) {
+    System.out.<span class="fn">println</span>(line);
+  }
+} <span class="kw">catch</span> (<span class="cl">IOException</span> e) {
+  System.out.<span class="fn">println</span>(<span class="st">"Read error: "</span> + e.<span class="fn">getMessage</span>());
+}</pre>
+      <div class="ex"><b>try-with-resources</b> → auto-closes file when done (no need to call close())<br><b>BufferedWriter/Reader</b> → faster than plain FileWriter/Reader<br><b>IOException</b> must be caught or declared</div>
+      <div class="tip">💡 try(Resource r = ...) { } → Java auto-closes r when the block ends</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- KEY RULES -->
+<div id="rules" class="sec">
+  <div class="card">
+    <div class="ch" onclick="tog(this)">
+      <div class="ch-left"><div class="ct">10 Golden Rules every Java developer must know</div><div class="story">Memorise these and you'll avoid 90% of common Java mistakes.</div></div>
+      <div class="ch-right"><span class="badge bg">revise daily</span><span class="arr">▶</span></div>
+    </div>
+    <div class="cb">
+      <div class="rules-grid">
+        <div class="rbox"><div class="rlabel">1. File = Class name</div><div class="rval">HelloWorld.java → public class HelloWorld</div></div>
+        <div class="rbox"><div class="rlabel">2. main() signature</div><div class="rval">public static void main(String[] args)</div></div>
+        <div class="rbox"><div class="rlabel">3. String comparison</div><div class="rval">Use .equals() — never == for Strings</div></div>
+        <div class="rbox"><div class="rlabel">4. Array index</div><div class="rval">Starts at 0 · last = length - 1</div></div>
+        <div class="rbox"><div class="rlabel">5. Static call</div><div class="rval">ClassName.method() — no object needed</div></div>
+        <div class="rbox"><div class="rlabel">6. Instance call</div><div class="rval">MyClass obj = new MyClass(); obj.method()</div></div>
+        <div class="rbox"><div class="rlabel">7. int vs Integer</div><div class="rval">int = primitive · Integer = wrapper class (for collections)</div></div>
+        <div class="rbox"><div class="rlabel">8. this vs super</div><div class="rval">this = current object · super = parent class</div></div>
+        <div class="rbox"><div class="rlabel">9. try-with-resources</div><div class="rval">try(Resource r = ...) auto-closes resources</div></div>
+        <div class="rbox"><div class="rlabel">10. Lambda syntax</div><div class="rval">(params) -> expression or { body }</div></div>
+      </div>
+      <div class="tip">🎯 Best way to learn: run the code → break it intentionally → fix it → understand why!</div>
+    </div>
+  </div>
+</div>
+
+<div class="url-banner">
+  <p>Made with ☕ · Hosted on GitHub Pages</p>
+  <strong>github.com/Sweetigharate/java-revision</strong>
+</div>
+
+</div>
+
+<script>
+function sw(id, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('show'));
+  el.classList.add('on');
+  document.getElementById(id).classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function tog(header) {
+  const body = header.nextElementSibling;
+  const arr = header.querySelector('.arr');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arr.style.transform = isOpen ? '' : 'rotate(90deg)';
+}
+</script>
+</body>
+</html>
